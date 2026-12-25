@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>唱著學英日文 1.1.0 更新介紹</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1230);--ink:light-dark(#241640,#fdf3dc);--soft:light-dark(#5b4f78,#b9acd8);--line:light-dark(#ddd6ea,#43366a);--head:light-dark(#ffd02e,#3a2a66);--card:light-dark(#f6f3fb,#271c4a);--mark:light-dark(#d42f10,#ff8a6b)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+.in{max-width:920px;margin:0 auto;padding:0 20px}
+header{background:var(--head);padding:44px 0 40px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.25;margin:0 0 10px}
+header p{margin:0;max-width:38em}
+h2{font-size:26px;line-height:1.3;margin:48px 0 14px}
+h3{font-size:19px;margin:0 0 4px}
+p{margin:0 0 12px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:20px}
+.stairs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-items:end;height:190px;list-style:none;margin:10px 0 0;padding:0}
+.stairs li{border-radius:12px 12px 0 0;padding:10px 6px;color:#241640;font-size:14px;line-height:1.35;text-align:center}
+.stairs b{display:block;font-size:22px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:11em 1fr;gap:4px 24px}
+.list p{margin:0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;vertical-align:top;padding:11px 14px 11px 0;border-top:1px solid var(--line)}
+th{color:var(--soft);font-size:15px}
+:is(th,td):first-child{white-space:nowrap;padding-right:28px}td:nth-child(2){min-width:9em}
+.scroll{overflow-x:auto}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.flow div{background:var(--card);border-radius:14px;padding:16px 18px}
+.flow p{margin:0}
+footer{margin-top:52px;border-top:1px solid var(--line);padding:20px 0 48px;color:var(--soft);font-size:15px}
+@media(max-width:640px){.steps,.flow{grid-template-columns:1fr}.list li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>唱著學英日文 1.1.0 更新介紹</h1>
+  <p>2026 年 12 月 25 日。日文分成 N5 到 N1，英文照多益分數分成五級，網站從一頁擴充成很多分頁。原本的進度和自製教材都會保留。</p>
+</div></header>
+<main class="in">
+  <h2>新增：十個等級的課程</h2>
+  <p>每一級都有 40 個單字、8 個文法重點、1 首原創歌和 12 題小測驗。</p>
+  <div class="steps">
+    <div><h3>日文，照日檢分級</h3><ol class="stairs">
+      <li style="background:#ffb8cc;height:44%"><b>N5</b>入門</li><li style="background:#ffc78a;height:58%"><b>N4</b>基礎</li><li style="background:#cdc3ff;height:72%"><b>N3</b>中級</li><li style="background:#8fd7f5;height:86%"><b>N2</b>中高級</li><li style="background:#ff9b82;height:100%"><b>N1</b>高級</li></ol></div>
+    <div><h3>英文，照多益分數分級</h3><ol class="stairs">
+      <li style="background:#ffa95c;height:44%"><b>橘</b>10–215</li><li style="background:#dcae86;height:58%"><b>棕</b>220–465</li><li style="background:#86d6a3;height:72%"><b>綠</b>470–725</li><li style="background:#92c0ff;height:86%"><b>藍</b>730–855</li><li style="background:#ffd84d;height:100%"><b>金</b>860–990</li></ol></div>
+  </div>
+
+  <h2>新增：每天用得到的功能</h2>
+  <ul class="list">
+    <li><h3>程度檢測</h3><p>最多 15 題，做完會建議從哪一級開始。</p></li>
+    <li><h3>今天的練習</h3><p>5 個新單字，加上最多 10 個今天該複習的字。做完會記錄連續天數。</p></li>
+    <li><h3>文法頁</h3><p>每個重點都有接法、例句和容易弄錯的地方，看懂了可以打勾。</p></li>
+    <li><h3>等級小測驗</h3><p>單字和文法各半，每一題答完都有解說。</p></li>
+    <li><h3>學習紀錄</h3><p>看得到各級完成度、未來七天要複習的字，還有最近的測驗成績。</p></li>
+    <li><h3>單字搜尋與使用說明</h3><p>英文、日文、假名、羅馬拼音、中文都可以查。不確定怎麼用的時候，頁尾有「使用說明」。</p></li>
+    <li><h3>自製歌曲</h3><p>自己加的音檔可以更換或移除。請 Claude 整理歌詞時中途失敗，再按一次會接著做完。</p></li>
+  </ul>
+
+  <h2>修改：網站的樣子和結構</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>項目</th><th>以前</th><th>現在</th></tr></thead>
+    <tbody>
+      <tr><td>分頁</td><td>一頁裡切換四個區塊</td><td>首頁、分級課程、歌曲、單字、測驗、製作、學習紀錄、使用說明，各有自己的網址，可以加書籤和按上一頁</td></tr>
+      <tr><td>內容</td><td>生活主題單字和 4 首歌</td><td>原本的都還在，另外多了 400 個分級單字、80 個文法重點、10 首歌、120 題測驗</td></tr>
+      <tr><td>程式</td><td>全部寫在一個檔案</td><td>改用 MVC 架構，分成下面三個部分，之後增加功能比較不會互相影響。第一版的程式另外保留著</td></tr>
+    </tbody>
+  </table></div>
+  <div class="flow">
+    <div><h3>Model</h3><p>管資料和規則，例如單字、進度、什麼時候該複習。</p></div>
+    <div><h3>View</h3><p>管畫面，把資料變成你看到的卡片、歌詞和圖。</p></div>
+    <div><h3>Controller</h3><p>管操作，你按了按鈕之後要做什麼。</p></div>
+  </div>
+
+  <h2>修正</h2>
+  <ul class="list">
+    <li><h3>同步</h3><p>兩台裝置同時收藏單字時，不會再互相蓋掉。在一台刪掉的教材，也不會從另一台跑回來。沒有網路時開兩個分頁練習，兩邊的紀錄都會留著。</p></li>
+    <li><h3>歌詞翻譯</h3><p>Claude 少回傳一行時，後面的中文翻譯不會再錯開。</p></li>
+    <li><h3>權限不足時</h3><p>朋友沒有儲存權限時，頁尾會說明進度只存在瀏覽器，不會誤以為已經存好。</p></li>
+    <li><h3>發音與拼音</h3><p>修正部分日文羅馬拼音，例如長音和促音；英文歌詞的音節也切得更準。</p></li>
+    <li><h3>答案判定</h3><p>拼寫題接受不同的合理寫法，例如 résumé 可以打成 resume。</p></li>
+  </ul>
+
+  <h2>要注意的地方</h2>
+  <p>日檢和多益都沒有公布官方單字表，等級是參考分級。歌曲旋律只照樂理檢查過，還沒有人把每一首都聽過一遍。播放的是旋律和伴奏，沒有人聲；想聽歌詞可以勾選「朗讀歌詞」。</p>
+</main>
+<footer><div class="in">完整文字紀錄在專案根目錄的 RELEASE_NOTES.md，使用方法在 README.md。</div></footer>
+</body>
+</html>

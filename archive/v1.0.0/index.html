@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>唱著學英日文</title>
+<meta name="claude:search" content="用歌曲和單字學英文、日文的互動學習網站，介面是繁體中文。可以跟著旋律唱原創歌曲、點歌詞查單字、玩填歌詞，也有單字卡、複習測驗，還能貼上自己的歌詞或單字做成教材。畫面像一本黃色的歌本，歌曲上有一隻紅色小鳥在音符上跳。類似卡拉 OK、單字卡、語言學習 app。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;600;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <h1><svg viewBox="0 0 60 48" aria-hidden="true"><use href="#bird-art"/></svg>唱著學英日文</h1>
+    <nav aria-label="主選單"><a href="#songs">歌曲</a><a href="#words">單字</a><a href="#quiz">測驗</a><a href="#make">製作</a></nav>
+    <div class="seg" role="group" aria-label="學習語言"><button id="lang-en" data-a="lang" data-x="en">英文</button><button id="lang-ja" data-a="lang" data-x="ja">日文</button></div>
+  </div>
+</header>
+
+<main>
+<section id="v-songs" hidden>
+  <div class="band yellow">
+    <div class="in">
+      <div id="picker" class="scroll picker" role="group" aria-label="選一首歌"></div>
+      <div id="stage">
+        <svg id="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div id="st-title"><h2 id="s-title"></h2><p id="s-sub"></p></div>
+        <svg id="notes" role="img" aria-label="旋律與歌詞音節"></svg>
+        <p id="big" hidden></p>
+        <div id="cap"><p id="cap-t"></p><p id="cap-z"></p></div>
+      </div>
+      <div class="transport">
+        <button id="play" class="pri" data-a="play"></button>
+        <button id="back" data-a="rewind">從頭</button>
+        <label>速度 <select id="rate"><option value=".6">慢 0.6</option><option value=".8">稍慢 0.8</option><option value="1">原速</option><option value="1.2">快 1.2</option></select></label>
+        <label>循環 <select id="loop"><option value="off">不循環</option><option value="line">這一句</option><option value="all">整首</option></select></label>
+        <label class="chk"><input type="checkbox" id="guide">導唱旋律</label>
+        <label class="chk"><input type="checkbox" id="read">朗讀歌詞</label>
+      </div>
+      <div id="audio-row" hidden></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="in cols">
+      <div>
+        <div class="hd"><h2>歌詞</h2>
+          <div class="seg" role="group" aria-label="歌詞模式"><button id="m-read" data-a="mode" data-x="read">看歌詞</button><button id="m-fill" data-a="mode" data-x="fill">填歌詞</button></div>
+        </div>
+        <div class="opts"><label class="chk ja-only"><input type="checkbox" id="ruby">假名</label><label class="chk ja-only"><input type="checkbox" id="roma">羅馬拼音</label><label class="chk"><input type="checkbox" id="zh">中文</label></div>
+        <div id="fillbox" hidden></div>
+        <ol id="lyrics"></ol>
+      </div>
+      <aside>
+        <div class="hd"><h2>歌裡的單字</h2><button id="keep-all" data-a="keepall">全部收藏</button></div>
+        <ul id="songwords" class="wl"></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="v-words" hidden>
+  <div class="band lilac">
+    <div class="in">
+      <div id="decks" class="scroll picker" role="group" aria-label="選一組單字"></div>
+      <div id="card"></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="in">
+      <div class="hd"><h2 id="w-title"></h2><button id="w-song" data-a="wordsong">把這組單字變成歌</button></div>
+      <label class="find">搜尋全部單字 <input id="q" type="search" placeholder="英文、日文或中文" autocomplete="off"></label>
+      <ul id="wordlist" class="wl grid"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="v-quiz" hidden>
+  <div class="band pink">
+    <div class="in">
+      <div class="transport">
+        <label>範圍 <select id="qz-deck"></select></label>
+        <label>題型 <select id="qz-type"><option value="mix">混合</option><option value="mean">看字選意思</option><option value="back">看中文選單字</option><option value="hear">聽發音選單字</option><option value="spell">拼寫</option></select></label>
+        <p id="due"></p>
+      </div>
+      <div id="quiz" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-make" hidden>
+  <div class="band yellow">
+    <div class="in">
+      <div class="hd"><h2>製作自己的教材</h2>
+        <div class="seg" role="group" aria-label="教材種類"><button id="t-song" data-a="tab" data-x="song">用歌曲</button><button id="t-word" data-a="tab" data-x="word">用單字</button></div>
+      </div>
+      <form id="f-song" class="sheet">
+        <div class="two">
+          <label>歌名<input id="mk-title" maxlength="60" autocomplete="off"></label>
+          <label>歌詞語言<select id="mk-lang"><option value="en">英文</option><option value="ja">日文</option></select></label>
+        </div>
+        <div class="two">
+          <label>歌詞，一句一行<textarea id="mk-lyrics" rows="8" placeholder="把想學的歌詞貼在這裡"></textarea></label>
+          <label>中文翻譯，一句一行（可以留空）<textarea id="mk-zh" rows="8" placeholder="留空的話，可以請 Claude 翻譯"></textarea></label>
+        </div>
+        <label>音檔（可以不選）<input id="mk-audio" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg"></label>
+        <p class="note">音檔只留在這個瀏覽器，不會上傳。沒有音檔時，網站會自動配一段旋律。</p>
+        <div class="row"><button class="pri" id="mk-ai" data-a="songai" type="button">請 Claude 整理並存檔</button><button id="mk-plain" data-a="songsave" type="button">直接存檔</button></div>
+      </form>
+      <form id="f-word" class="sheet" hidden>
+        <label>單字本名稱<input id="mk-name" maxlength="40" autocomplete="off" placeholder="例如：第三課單字"></label>
+        <label>單字，一行一個<textarea id="mk-words" rows="6" placeholder="umbrella&#10;約束, やくそく&#10;coffee, コーヒー, 咖啡"></textarea></label>
+        <p class="note">英文、日文、中文寫哪一種都可以，同一行用逗號隔開。</p>
+        <div class="row"><button class="pri" id="mk-fill" data-a="wordai" type="button">請 Claude 補齊讀音、意思和例句</button><button id="mk-table" data-a="wordtable" type="button">轉成表格自己填</button></div>
+        <div id="draft"></div>
+      </form>
+      <p id="status" role="status"></p>
+    </div>
+  </div>
+  <div class="band"><div class="in"><h2>我的教材</h2><ul id="mine"></ul></div></div>
+</section>
+</main>
+
+<footer><div class="in"><p>內建的四首歌，歌詞和旋律都是為這個網站寫的原創作品。</p><p id="sync"></p></div></footer>
+<div id="toast" role="status" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="bird-art"><path d="M4 18l14 6-4 10z" fill="#a8230b"/><ellipse cx="29" cy="27" rx="18" ry="16" fill="#e8381b"/><path d="M14 33a18 16 0 0 0 31 4q-16 2-31-4z" fill="#a8230b"/><path d="M17 23q14-4 17 8-13 7-17-8z" fill="#ffb3a0"/><path d="M45 20l13 5-12 6z" fill="#ffb600"/><circle cx="38" cy="20" r="5" fill="#fff"/><circle cx="39.500" cy="20" r="2.600" fill="#241640"/><path d="M26 11q-2-8 5-9-1 5 2 8z" fill="#e8381b"/><path d="M25 42v5m9-5v5" stroke="#241640" stroke-width="2.500" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

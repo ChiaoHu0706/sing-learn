@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>唱著學英日文</title>
+<meta name="claude:search" content="學日文和英文的分級學習網站，介面是繁體中文。日文分日檢 N5、N4、N3、N2、N1，英文照多益分數分五級（橘、棕、綠、藍、金）。每級有單字卡、文法、原創歌曲和小測驗。五十音頁有平假名和片假名的表格、發音、筆順動畫、手寫練習和測驗。另有程度檢測、每日練習、間隔複習、學習紀錄，還能貼上自己的歌詞或單字做成教材。畫面像黃色歌本，紅色小鳥在音符上跳。類似線上語言課程、背單字 app、卡拉 OK 跟唱。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;600;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="#home"><svg viewBox="0 0 60 48" aria-hidden="true"><use href="#bird-art"/></svg>唱著學英日文</a>
+  <nav id="nav" aria-label="主選單">
+    <a href="#levels" data-s="levels">分級課程</a><a href="#kana" data-s="kana">五十音</a><a href="#songs" data-s="songs">歌曲</a><a href="#words" data-s="words">單字</a><a href="#quiz" data-s="quiz">測驗</a><a href="#make" data-s="make">製作</a><a href="#progress" data-s="progress">學習紀錄</a>
+  </nav>
+  <div class="seg" role="group" aria-label="學習語言"><button id="lang-ja" data-a="lang" data-x="ja">日文</button><button id="lang-en" data-a="lang" data-x="en">英文</button></div>
+  <button id="menu" data-a="menu" aria-expanded="false" aria-controls="nav">選單</button>
+</div></header>
+
+<main id="page" tabindex="-1"></main>
+
+<footer><div class="in"><div id="links"></div>
+  <p id="sync" role="status"></p>
+  <p>課文、題目、歌詞和旋律都是為這個網站寫的原創內容。等級是參考分級，和日檢、多益的主辦單位無關。版本 1.2.0</p>
+</div></footer>
+<div id="toast" role="status" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="bird-art"><path d="M4 18l14 6-4 10z" fill="#a8230b"/><ellipse cx="29" cy="27" rx="18" ry="16" fill="#e8381b"/><path d="M14 33a18 16 0 0 0 31 4q-16 2-31-4z" fill="#a8230b"/><path d="M17 23q14-4 17 8-13 7-17-8z" fill="#ffb3a0"/><path d="M45 20l13 5-12 6z" fill="#ffb600"/><circle cx="38" cy="20" r="5" fill="#fff"/><circle cx="39.500" cy="20" r="2.600" fill="#241640"/><path d="M26 11q-2-8 5-9-1 5 2 8z" fill="#e8381b"/><path d="M25 42v5m9-5v5" stroke="#241640" stroke-width="2.500" stroke-linecap="round"/></g>
+</defs></svg>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
