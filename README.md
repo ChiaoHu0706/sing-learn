@@ -1,6 +1,6 @@
 # 唱著學英日文
 
-版本 1.2.0。更新紀錄在 [RELEASE_NOTES.md](RELEASE_NOTES.md)，看圖文介紹請開 [docs/changes/v1.2.0.html](docs/changes/v1.2.0.html)。
+版本 1.2.1。更新紀錄在 [RELEASE_NOTES.md](RELEASE_NOTES.md)，看圖文介紹請開 [docs/changes/v1.2.1.html](docs/changes/v1.2.1.html)。
 
 ## 用途
 
@@ -29,6 +29,28 @@
 | 組織外的人 | 可以，但「請 Claude 整理」和 Claude 語音可能不能用 | 對方的瀏覽器 |
 
 每個人的進度和自製教材互相看不到，擁有者也看不到別人的。
+
+### Firebase 版（公開）
+
+網址：<https://learning-jp-en-web.web.app>（<https://learning-jp-en-web.firebaseapp.com> 也可以）
+
+任何人拿到網址都能使用。因為沒有 Claude 的環境，學習進度和自製教材只存在各自的瀏覽器，不會跨裝置同步；「請 Claude 整理」和 Claude 語音也沒有，日文發音要靠裝置本身的語音。
+
+改完 `site/` 之後重新部署（需要 Node.js）：
+
+```powershell
+npm install -g firebase-tools
+```
+
+```powershell
+firebase login
+```
+
+```powershell
+firebase deploy --only hosting
+```
+
+設定在 `firebase.json`（網站根目錄是 `site/`）和 `.firebaserc`（專案代號 `learning-jp-en-web`）。原始碼在 <https://github.com/ChiaoHu0706/sing-learn>。
 
 ### 在自己的電腦上執行
 

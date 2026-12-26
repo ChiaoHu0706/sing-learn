@@ -1,5 +1,14 @@
 # 更新紀錄
 
+## 1.2.1（2026-12-26）
+
+圖文介紹：[docs/changes/v1.2.1.html](docs/changes/v1.2.1.html)
+
+### 新增
+
+- Firebase 公開版：<https://learning-jp-en-web.web.app>。進度只存在各自的瀏覽器，沒有 Claude 的整理功能和語音。
+- 原始碼放上 GitHub：<https://github.com/ChiaoHu0706/sing-learn>。
+
 ## 1.2.0（2026-12-25）
 
 圖文介紹：[docs/changes/v1.2.0.html](docs/changes/v1.2.0.html)
